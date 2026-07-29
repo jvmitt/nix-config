@@ -21,40 +21,73 @@
     "usb_storage"
     "sd_mod"
   ];
-  boot.initrd.kernelModules = [ ];
+  boot.initrd.kernelModules = [
+    "usb_storage"
+    "uas"
+  ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
+  boot.initrd.supportedFilesystems = [ "vfat" ];
+
   fileSystems."/" = {
-    device = "/dev/disk/by-label/nixos";
-    fsType = "ext4";
+    device = "/dev/mapper/enc";
+    fsType = "btrfs";
+    options = [ "subvol=root" ];
   };
 
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-label/boot";
-    fsType = "vfat";
-    options = [
-      "fmask=0077"
-      "dmask=0077"
-    ];
+  boot.initrd.luks.devices."enc".device = "/dev/disk/by-uuid/2471e22e-b6f7-468b-8f3f-a0bb93760511";
+
+  # Maybe move this to a module along with boot.initrd.kernelModules = [ "usb_storage" ];
+  boot.initrd.luks.devices = {
+    "enc" = {
+      #device = "/dev/nvme0n1p2";
+      allowDiscards = true;
+      keyFileSize = 64;
+      keyFile = "/dev/disk/by-id/usb-Generic_Flash-Disk_0111231393-0:0";
+      #fallbackToPassword = true;
+    };
   };
 
   fileSystems."/home" = {
-    device = "/dev/disk/by-label/home";
-    fsType = "ext4";
+    device = "/dev/mapper/enc";
+    fsType = "btrfs";
+    options = [ "subvol=home" ];
+  };
+
+  fileSystems."/nix" = {
+    device = "/dev/mapper/enc";
+    fsType = "btrfs";
+    options = [ "subvol=nix" ];
+  };
+
+  fileSystems."/var/log" = {
+    device = "/dev/mapper/enc";
+    fsType = "btrfs";
+    options = [ "subvol=log" ];
+  };
+
+  fileSystems."/boot" = {
+    device = "/dev/nvme0n1p1";
+    fsType = "vfat";
+    options = [
+      "fmask=0022"
+      "dmask=0022"
+    ];
+  };
+
+  fileSystems."/swap" = {
+    device = "/dev/mapper/enc";
+    fsType = "btrfs";
+    options = [ "subvol=swap" ];
   };
 
   swapDevices = [
-    { device = "/dev/disk/by-label/swap"; }
+    {
+      device = "/swap/swapfile";
+      size = 8192;
+    }
   ];
-
-  # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
-  # (the default) this is the recommended approach. When using systemd-networkd it's
-  # still possible to use this option, but it's recommended to use it in conjunction
-  # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
-  networking.useDHCP = lib.mkDefault true;
-  # networking.interfaces.enp3s0.useDHCP = lib.mkDefault true;
-  # networking.interfaces.wlp0s20f3.useDHCP = lib.mkDefault true;
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

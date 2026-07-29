@@ -1,6 +1,8 @@
 { pkgs, ... }:
 {
   services.thermald.enable = true;
+  services.throttled.enable = true;
+  services.power-profiles-daemon.enable = false;
   services.tlp = {
     enable = true;
     settings = {
@@ -16,5 +18,7 @@
       CPU_MAX_PERF_ON_BAT = 20;
     };
   };
+
+  services.irqbalance.enable = true;
 
 }
