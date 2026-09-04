@@ -74,8 +74,8 @@
         };
         clock = {
           tooltip-format = "{calendar}";
-          format-alt = "  {:%a, %d %b %Y}";
-          format = "  {:%I:%M %p}";
+          format-alt = "  {:%Y-%m-%d}";
+          format = "  {:%H:%M}";
         };
         cpu = {
           format = " ";

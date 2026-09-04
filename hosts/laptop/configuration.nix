@@ -26,7 +26,7 @@
 
   system = {
     copySystemConfiguration = false;
-    stateVersion = "24.11"; # Did you read the comment?
+    stateVersion = "26.05"; # Did you read the comment?
   };
 
 }

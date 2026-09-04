@@ -16,12 +16,12 @@
       size = 11;
     };
     theme = {
-      name = "Gruvbox-Dark";
-      package = pkgs.gruvbox-gtk-theme;
+      name = "Utterly-Nord-Solid";
+      package = pkgs.nordic;
     };
     iconTheme = {
-      name = "oomox-gruvbox-dark";
-      package = pkgs.gruvbox-dark-icons-gtk;
+      name = "Papirus-Dark";
+      package = pkgs.papirus-nord;
     };
   };
 

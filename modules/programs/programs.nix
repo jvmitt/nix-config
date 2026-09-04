@@ -89,13 +89,17 @@
     #android-studio
 
     # 3D & 2D
-    #freecad-wayland
+    freecad-wayland
     #librecad
     #cura-appimage
     orca-slicer
-    #inkscape
+    inkscape
     #blender
     kicad
+
+    # Video
+    obs-studio
+    davinci-resolve
 
   ];
 }

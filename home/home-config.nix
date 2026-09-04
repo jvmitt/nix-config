@@ -27,7 +27,7 @@
     username = "${username}";
     file.".face".source = "${userpfp}";
     homeDirectory = "/home/${username}";
-    stateVersion = "24.11";
+    stateVersion = "26.05";
 
     packages = with pkgs; [
       brightnessctl

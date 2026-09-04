@@ -5,7 +5,7 @@
     settings = {
       "org/gnome/desktop/interface" = {
         color-scheme = "prefer-dark";
-        gtk-theme = "Gruvbox-Dark";
+        gtk-theme = "Utterly-Nord-Solid";
       };
     };
   };

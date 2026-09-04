@@ -16,6 +16,7 @@
       "plugdev"
       "dialout"
       "docker"
+      "keyd"
     ];
     hashedPasswordFile = config.sops.secrets.user-password.path;
     shell = pkgs.bash;

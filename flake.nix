@@ -97,6 +97,7 @@
         bluetooth = import ./modules/system/bluetooth.nix;
         garbage-collector = import ./modules/system/garbage-collector.nix;
         io-utils = import ./modules/system/io-utils.nix;
+        keyd = import ./modules/system/keyd.nix;
         optimization = import ./modules/system/optimization.nix;
         pipewire = import ./modules/system/pipewire.nix;
         power = import ./modules/system/power.nix;
@@ -138,6 +139,7 @@
             bluetooth
             garbage-collector
             io-utils
+            keyd
             optimization
             pipewire
             power
@@ -146,7 +148,7 @@
             fonts
             virtualization
             tailscale
-            #zerotier
+            zerotier
             syncthing
             user-jvs
             sops

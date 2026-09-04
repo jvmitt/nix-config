@@ -6,6 +6,7 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     jack.enable = true;
+    wireplumber.enable = true;
     wireplumber.extraConfig."10-bluez" = {
       "monitor.bluez.properties" = {
         "bluez5.enable-msbc" = true;
@@ -24,7 +25,6 @@
   };
   environment.systemPackages = with pkgs; [
     pavucontrol
-    wireplumber
     libcanberra-gtk3
     rnnoise
     pulseaudio
