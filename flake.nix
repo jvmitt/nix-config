@@ -6,6 +6,8 @@
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    flake-parts.url = "github:hercules-ci/flake-parts";
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -39,17 +41,41 @@
   };
 
   outputs =
-    {
+    inputs@{
       self,
       nixpkgs,
+      flake-parts,
       home-manager,
       sops-nix,
       silentSDDM,
       nvf,
       zen-browser,
       ...
-    }@inputs:
+    }:
     {
+
+      # https://flake.parts/module-arguments.html
+      imports = [
+        # Optional: use external flake logic, e.g.
+        # inputs.foo.flakeModules.default
+      ];
+      flake = {
+        # Put your original flake attributes here.
+      };
+      systems = [
+        # systems for which you want to build the `perSystem` attributes
+        "x86_64-linux"
+        # ...
+      ];
+      perSystem = { config, pkgs, ... }: {
+        # Recommended: move all package definitions here.
+        # e.g. (assuming you have a nixpkgs input)
+        # packages.foo = pkgs.callPackage ./foo/package.nix { };
+        # packages.bar = pkgs.callPackage ./bar/package.nix {
+        #   foo = config.packages.foo;
+        # };
+      };
+
       nixosModules = {
 
         # Home-manager & Home config
@@ -66,7 +92,6 @@
         programs = import ./modules/programs/programs.nix;
         vscodium = import ./modules/programs/editors/vscodium.nix;
         qt = import ./modules/programs/qt.nix;
-        firefox = import ./modules/programs/firefox.nix;
         steam = import ./modules/programs/steam.nix;
         virtualization = import ./modules/virtualization.nix;
 
@@ -144,7 +169,6 @@
             pipewire
             power
             programs
-            firefox
             fonts
             virtualization
             tailscale

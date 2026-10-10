@@ -11,18 +11,17 @@
   nixpkgs.config.packageOverrides = pkgs: {
     unstable = import <nixos-unstable> { config = config.nixpkgs.config; };
   };
-
+  services.flatpak.enable = true;
+  programs.nix-ld.enable = true;
   environment.systemPackages = with pkgs; [
 
     # Sem Categoria
+    firefox
     wine
     wayvnc
     gnupg
-    vlc
-    mpv
-    pavucontrol
     winetricks
-    inav-configurator
+    #inav-configurator
 
     inputs.zen-browser.packages."${system}".twilight
     signal-desktop
@@ -97,9 +96,17 @@
     #blender
     kicad
 
-    # Video
+    # Video e audio
+    easyeffects
     obs-studio
+    vlc
+    mpv
+    pavucontrol
     davinci-resolve
+
+    # Jogos
+    prismlauncher
+    r2modman
 
   ];
 }
