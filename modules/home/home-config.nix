@@ -10,15 +10,15 @@
 {
 
   imports = [
-    ../modules/home/genvs/i3wm/config.nix
-    ../modules/home/genvs/swaywm/config.nix
-    ../modules/home/waybar/waybar.nix
-    ../modules/home/wofi/wofi.nix
-    ../modules/home/gtk.nix
-    ../modules/home/dconf.nix
-    ../modules/home/kitty.nix
-    ../modules/home/editors/doom-emacs/default.nix
-    ../modules/home/editors/nvf.nix
+    ./genvs/i3wm/config.nix
+    ./genvs/swaywm/config.nix
+    ./waybar/waybar.nix
+    ./wofi/wofi.nix
+    ./gtk.nix
+    ./dconf.nix
+    ./kitty.nix
+    ./editors/doom-emacs/default.nix
+    ./editors/nvf.nix
   ];
 
   xdg.userDirs.enable = false;
@@ -42,7 +42,7 @@
     sessionVariables = {
       NIXOS_OZONE_WL = "1";
       GTK_USE_PORTAL = "1";
-      GTK_THEME = "gruvbox-material-dark-hard";
+      GTK_THEME = "Nordic-darker";
     };
 
     pointerCursor = {

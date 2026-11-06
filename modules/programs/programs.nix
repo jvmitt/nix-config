@@ -84,10 +84,13 @@
     scrcpy
     python3
     python3Packages.matplotlib
-    #android-tools
-    #android-studio
+    android-tools
+    android-studio
 
     # 3D & 2D
+    godot-mono
+    dotnetCorePackages.sdk_8_0
+    blender
     freecad-wayland
     #librecad
     #cura-appimage

@@ -6,8 +6,8 @@
 }:
 let
 
-  userpfp = ./userpfp.jpg;
-  wallpaper = ./wallpaper.jpg;
+  userpfp = ../../.assets/userpfp.jpg;
+  wallpaper = ../../.assets/wallpaper.jpg;
 
 in
 {
