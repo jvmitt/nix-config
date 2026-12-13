@@ -2,8 +2,8 @@
 {
 
   sops.secrets = {
-    user-password = {
-      key = "user/password";
+    user-jvs-password = {
+      key = "user/jvs/password";
     };
   };
 
@@ -18,7 +18,7 @@
       "docker"
       "keyd"
     ];
-    hashedPasswordFile = config.sops.secrets.user-password.path;
+    hashedPasswordFile = config.sops.secrets.user-jvs-password.path;
     shell = pkgs.bash;
   };
 

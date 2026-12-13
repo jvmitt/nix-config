@@ -22,6 +22,16 @@
           "force user" = "${username}";
           "force group" = "users";
         };
+        "foto" = {
+          path = "/data/samba/foto";
+          "valid users" = [
+            "foto"
+            "${username}"
+          ];
+          writable = true;
+          "create mask" = "0760";
+          "directory mask" = "0760";
+        };
       };
     };
     samba-wsdd = {
@@ -40,5 +50,6 @@
     "d /run/samba 0700 root root - -"
     "d /data/samba 0755 root root - -"
     "d /data/samba/${username} 0700 ${username} users - -"
+    "d /data/samba/foto 0760 ${username} users - -"
   ];
 }

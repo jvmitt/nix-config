@@ -3,7 +3,7 @@
 
   boot = {
     extraModulePackages = [ config.boot.kernelPackages.nvidia_x11 ];
-    initrd.kernelModules = [ "nvidia" ];
+    initrd.kernelModules = [ ];
   };
   services.xserver.videoDrivers = [
     "modesetting"

@@ -156,6 +156,7 @@
 
           # Users
           user-jvs = import ./modules/users/jvs.nix;
+          user-foto = import ./modules/users/foto.nix;
 
         };
         nixosConfigurations = {
@@ -222,6 +223,7 @@
               screen-off
               syncthing
               user-jvs
+              user-foto
               sops
             ];
             specialArgs = {

@@ -14,7 +14,7 @@
       terminal = "kitty";
       startup = [
         { command = "workspace number 1"; }
-        { command = "feh --bg-scale /home/jvs/nix-config/home/wallpaper.jpg"; }
+        { command = "feh --bg-scale /home/jvs/nix-config/.assets/wallpaper.jpg"; }
         { command = "autotiling"; }
         #{ command = "obsidian /home/jvs/Documents/Obsidian/Tarefas.md"; }
         #{ command = "zen-twilight"; }

@@ -33,7 +33,6 @@
       brightnessctl
       hyprpaper
       hyprshot
-      hyprland-qtutils
       libsForQt5.qtstyleplugins
       libsForQt5.qt5ct
       bibata-cursors
